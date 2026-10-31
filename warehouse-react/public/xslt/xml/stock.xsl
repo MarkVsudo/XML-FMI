@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:decimal-format name="bg" decimal-separator="," grouping-separator=" "/>
+<xsl:template name="stock"><xsl:param name="product" select="."/><xsl:variable name="id" select="$product/@id"/><xsl:value-of select="$product/openingStock + sum(/warehouse/movements/movement[@productRef=$id and @type='приход']/quantity) - sum(/warehouse/movements/movement[@productRef=$id and @type='разход']/quantity)"/></xsl:template>
+<xsl:output method="xml" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/warehouse"><stockReport warehouse="{@id}" date="{@date}" currency="{@currency}"><xsl:for-each select="products/product"><xsl:variable name="stock"><xsl:call-template name="stock"/></xsl:variable><item code="{@id}"><title><xsl:value-of select="name"/></title><available><xsl:value-of select="$stock"/></available><packageSize><xsl:value-of select="packSize"/></packageSize><value><xsl:value-of select="format-number(number($stock)*unitPrice,'0.00')"/></value></item></xsl:for-each></stockReport></xsl:template></xsl:stylesheet>
