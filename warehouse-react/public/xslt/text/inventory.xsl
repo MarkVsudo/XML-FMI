@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:decimal-format name="bg" decimal-separator="," grouping-separator=" "/>
+<xsl:template name="stock"><xsl:param name="product" select="."/><xsl:variable name="id" select="$product/@id"/><xsl:value-of select="$product/openingStock + sum(/warehouse/movements/movement[@productRef=$id and @type='приход']/quantity) - sum(/warehouse/movements/movement[@productRef=$id and @type='разход']/quantity)"/></xsl:template>
+<xsl:output method="text" encoding="UTF-8"/>
+<xsl:template match="/warehouse"><xsl:text>СПРАВКА ЗА НАЛИЧНОСТИТЕ&#10;</xsl:text><xsl:value-of select="name"/><xsl:text>&#10;Артикул | Опаковки | Цена EUR&#10;</xsl:text><xsl:for-each select="products/product"><xsl:value-of select="name"/><xsl:text> | </xsl:text><xsl:call-template name="stock"/><xsl:text> | </xsl:text><xsl:value-of select="unitPrice"/><xsl:text>&#10;</xsl:text></xsl:for-each></xsl:template></xsl:stylesheet>
