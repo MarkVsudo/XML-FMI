@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:decimal-format name="bg" decimal-separator="," grouping-separator=" "/>
+<xsl:template name="stock"><xsl:param name="product" select="."/><xsl:variable name="id" select="$product/@id"/><xsl:value-of select="$product/openingStock + sum(/warehouse/movements/movement[@productRef=$id and @type='приход']/quantity) - sum(/warehouse/movements/movement[@productRef=$id and @type='разход']/quantity)"/></xsl:template>
+<xsl:output method="xml" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/warehouse"><purchaseOrders warehouse="{@id}" date="{@date}"><xsl:for-each select="suppliers/supplier"><xsl:variable name="sid" select="@id"/><order supplier="{@id}"><supplierName><xsl:value-of select="name"/></supplierName><xsl:for-each select="/warehouse/products/product[@supplierRef=$sid]"><xsl:variable name="stock"><xsl:call-template name="stock"/></xsl:variable><xsl:if test="number($stock) &lt; minimumStock"><line product="{@id}" unit="{@unit}"><title><xsl:value-of select="name"/></title><quantity><xsl:value-of select="minimumStock - number($stock)"/></quantity></line></xsl:if></xsl:for-each></order></xsl:for-each></purchaseOrders></xsl:template></xsl:stylesheet>

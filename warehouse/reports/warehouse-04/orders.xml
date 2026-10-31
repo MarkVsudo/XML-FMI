@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<purchaseOrders warehouse="склад-сезонен" date="2026-12-01">
+  <order supplier="доставчик-хартия">
+    <supplierName>Еко Опаковки ООД</supplierName>
+  </order>
+  <order supplier="доставчик-чаши">
+    <supplierName>Чаши и Капаци ООД</supplierName>
+  </order>
+  <order supplier="доставчик-кутии">
+    <supplierName>Сладък Пакет ЕООД</supplierName>
+  </order>
+</purchaseOrders>
