@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head><meta charset="UTF-8"><title>Склад за сладкарски заведения</title></head>
+<body>
+<h1>Склад за консумативи за сладкарски заведения</h1>
+<p>Курсов проект по XML програмиране.</p>
+<h2>1. XML схема</h2>
+<p><a href="schema/warehouse.dtd">DTD дефиниция</a></p>
+<h2>2. XML документи и DOM</h2>
+<ul>
+<li><a href="data/warehouse-01.xml">Централен склад София</a></li>
+<li><a href="data/warehouse-02.xml">Склад Пловдив</a></li>
+<li><a href="data/warehouse-03.xml">Склад Варна</a></li>
+<li><a href="data/warehouse-04.xml">Сезонен склад</a></li>
+<li><a href="data/warehouse-05.xml">Склад с ниски наличности</a></li>
+</ul>
+<p><a href="dom.html">Създаване на XML чрез JavaScript DOM</a></p>
+<h2>3. XSLT трансформации</h2>
+<p>Готовите резултати по-долу са от първия XML документ. Всяка стилова таблица може да се приложи и върху останалите четири.</p>
+<table border="1" cellpadding="6">
+<tr><th>Справка</th><th>XSLT</th><th>Резултат</th></tr>
+<tr><td>Наличности</td><td><a href="xslt/html/inventory.xsl">XSLT към HTML</a></td><td><a href="reports/warehouse-01/inventory.html">HTML</a></td></tr>
+<tr><td>Дозареждане</td><td><a href="xslt/html/reorder.xsl">XSLT към HTML</a></td><td><a href="reports/warehouse-01/reorder.html">HTML</a></td></tr>
+<tr><td>Партньори</td><td><a href="xslt/html/partners.xsl">XSLT към HTML</a></td><td><a href="reports/warehouse-01/partners.html">HTML</a></td></tr>
+<tr><td>Движения</td><td><a href="xslt/html/movements.xsl">XSLT към HTML</a></td><td><a href="reports/warehouse-01/movements.html">HTML</a></td></tr>
+<tr><td>Обмен на наличности</td><td><a href="xslt/xml/stock.xsl">XSLT към XML</a></td><td><a href="reports/warehouse-01/stock.xml">XML</a></td></tr>
+<tr><td>Поръчки по доставчик</td><td><a href="xslt/xml/orders.xsl">XSLT към XML</a></td><td><a href="reports/warehouse-01/orders.xml">XML</a></td></tr>
+<tr><td>Наличности в текст</td><td><a href="xslt/text/inventory.xsl">XSLT към текст</a></td><td><a href="reports/warehouse-01/inventory.txt">Текст</a></td></tr>
+<tr><td>Експедиционен списък</td><td><a href="xslt/text/dispatch.xsl">XSLT към текст</a></td><td><a href="reports/warehouse-01/dispatch.txt">Текст</a></td></tr>
+</table>
+<h2>Описание и презентация</h2>
+<p><a href="docs/project.md">Описание на проекта</a></p>
+<p><a href="docs/presentation.pptx">PowerPoint презентация</a> / <a href="docs/presentation.html">Презентация в HTML</a></p>
+</body>
+</html>
