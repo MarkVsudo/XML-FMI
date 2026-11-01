@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<purchaseOrders warehouse="склад-минимален" date="2026-12-02">
+  <order supplier="доставчик-хартия">
+    <supplierName>Еко Опаковки ООД</supplierName>
+    <line product="артикул-сламки" unit="опаковка">
+      <title>Хартиени сламки</title>
+      <quantity>1</quantity>
+    </line>
+    <line product="артикул-салфетки" unit="опаковка">
+      <title>Бели салфетки</title>
+      <quantity>1</quantity>
+    </line>
+    <line product="артикул-лъжички" unit="опаковка">
+      <title>Дървени лъжички</title>
+      <quantity>1</quantity>
+    </line>
+    <line product="артикул-пликове" unit="опаковка">
+      <title>Хартиени пликове</title>
+      <quantity>1</quantity>
+    </line>
+  </order>
+  <order supplier="доставчик-чаши">
+    <supplierName>Чаши и Капаци ООД</supplierName>
+    <line product="артикул-чаши" unit="опаковка">
+      <title>Чаши за кафе 250 мл</title>
+      <quantity>1</quantity>
+    </line>
+    <line product="артикул-капаци" unit="опаковка">
+      <title>Капаци за чаши 80 мм</title>
+      <quantity>1</quantity>
+    </line>
+  </order>
+  <order supplier="доставчик-кутии">
+    <supplierName>Сладък Пакет ЕООД</supplierName>
+    <line product="артикул-кутии" unit="опаковка">
+      <title>Кутии за торта 30 см</title>
+      <quantity>1</quantity>
+    </line>
+    <line product="артикул-подложки" unit="опаковка">
+      <title>Подложки за торта 28 см</title>
+      <quantity>1</quantity>
+    </line>
+  </order>
+</purchaseOrders>
