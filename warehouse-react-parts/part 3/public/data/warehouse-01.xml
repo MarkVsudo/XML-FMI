@@ -1,0 +1,301 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE warehouse SYSTEM "../schema/warehouse.dtd">
+<warehouse id="склад-централен" date="2026-11-01" currency="EUR">
+  <name>Централен склад София</name>
+  <address>
+    <city>София</city>
+    <street>ул. Складова 10</street>
+    <postalCode>1000</postalCode>
+  </address>
+  <manager>
+    <fullName>Николай Георгиев</fullName>
+    <phone>+359888000000</phone>
+    <email>contact0@example.test</email>
+  </manager>
+  <suppliers>
+    <supplier id="доставчик-хартия">
+      <name>Еко Опаковки ООД</name>
+      <address>
+        <city>София</city>
+        <street>ул. Искър 12</street>
+        <postalCode>1000</postalCode>
+      </address>
+      <contact>
+        <fullName>Анна Петрова</fullName>
+        <phone>+359888000001</phone>
+        <email>contact1@example.test</email>
+      </contact>
+    </supplier>
+    <supplier id="доставчик-чаши">
+      <name>Чаши и Капаци ООД</name>
+      <address>
+        <city>Пловдив</city>
+        <street>ул. Марица 8</street>
+        <postalCode>4000</postalCode>
+      </address>
+      <contact>
+        <fullName>Иван Димов</fullName>
+        <phone>+359888000002</phone>
+        <email>contact2@example.test</email>
+      </contact>
+    </supplier>
+    <supplier id="доставчик-кутии">
+      <name>Сладък Пакет ЕООД</name>
+      <address>
+        <city>Варна</city>
+        <street>ул. Преслав 16</street>
+        <postalCode>9000</postalCode>
+      </address>
+      <contact>
+        <fullName>Елена Стоянова</fullName>
+        <phone>+359888000003</phone>
+        <email>contact3@example.test</email>
+      </contact>
+    </supplier>
+  </suppliers>
+  <customers>
+    <customer id="клиент-роза" type="сладкарница">
+      <name>Сладкарница Роза</name>
+      <address>
+        <city>София</city>
+        <street>ул. Рила 4</street>
+        <postalCode>1000</postalCode>
+      </address>
+      <contact>
+        <fullName>Мария Иванова</fullName>
+        <phone>+359888000001</phone>
+        <email>contact1@example.test</email>
+      </contact>
+    </customer>
+    <customer id="клиент-ванилия" type="кафе-сладкарница">
+      <name>Кафе Ванилия</name>
+      <address>
+        <city>Пловдив</city>
+        <street>ул. Родопи 7</street>
+        <postalCode>4000</postalCode>
+      </address>
+      <contact>
+        <fullName>Петър Колев</fullName>
+        <phone>+359888000002</phone>
+        <email>contact2@example.test</email>
+      </contact>
+    </customer>
+    <customer id="клиент-коричка" type="пекарна">
+      <name>Пекарна Златна коричка</name>
+      <address>
+        <city>Варна</city>
+        <street>ул. Морска 3</street>
+        <postalCode>9000</postalCode>
+      </address>
+      <contact>
+        <fullName>Десислава Попова</fullName>
+        <phone>+359888000003</phone>
+        <email>contact3@example.test</email>
+      </contact>
+    </customer>
+  </customers>
+  <products>
+    <product id="артикул-сламки" supplierRef="доставчик-хартия" unit="опаковка">
+      <name>Хартиени сламки</name>
+      <category>Сламки</category>
+      <material>Хартия</material>
+      <packSize>250</packSize>
+      <unitPrice>4.50</unitPrice>
+      <openingStock>24</openingStock>
+      <minimumStock>12</minimumStock>
+      <location>
+        <zone>Зона А</zone>
+        <rack>1</rack>
+        <shelf>1</shelf>
+      </location>
+      <description>Хартиени сламки за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-чаши" supplierRef="доставчик-чаши" unit="опаковка">
+      <name>Чаши за кафе 250 мл</name>
+      <category>Чаши</category>
+      <material>Картон</material>
+      <packSize>50</packSize>
+      <unitPrice>3.20</unitPrice>
+      <openingStock>40</openingStock>
+      <minimumStock>15</minimumStock>
+      <location>
+        <zone>Зона А</zone>
+        <rack>1</rack>
+        <shelf>2</shelf>
+      </location>
+      <description>Чаши за кафе 250 мл за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-капаци" supplierRef="доставчик-чаши" unit="опаковка">
+      <name>Капаци за чаши 80 мм</name>
+      <category>Капаци</category>
+      <material>Полипропилен</material>
+      <packSize>50</packSize>
+      <unitPrice>2.10</unitPrice>
+      <openingStock>30</openingStock>
+      <minimumStock>10</minimumStock>
+      <location>
+        <zone>Зона А</zone>
+        <rack>1</rack>
+        <shelf>3</shelf>
+      </location>
+      <description>Капаци за чаши 80 мм за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-кутии" supplierRef="доставчик-кутии" unit="опаковка">
+      <name>Кутии за торта 30 см</name>
+      <category>Кутии</category>
+      <material>Картон</material>
+      <packSize>25</packSize>
+      <unitPrice>18.00</unitPrice>
+      <openingStock>15</openingStock>
+      <minimumStock>8</minimumStock>
+      <location>
+        <zone>Зона А</zone>
+        <rack>2</rack>
+        <shelf>1</shelf>
+      </location>
+      <description>Кутии за торта 30 см за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-салфетки" supplierRef="доставчик-хартия" unit="опаковка">
+      <name>Бели салфетки</name>
+      <category>Салфетки</category>
+      <material>Целулоза</material>
+      <packSize>500</packSize>
+      <unitPrice>5.80</unitPrice>
+      <openingStock>32</openingStock>
+      <minimumStock>10</minimumStock>
+      <location>
+        <zone>Зона Б</zone>
+        <rack>2</rack>
+        <shelf>2</shelf>
+      </location>
+      <description>Бели салфетки за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-лъжички" supplierRef="доставчик-хартия" unit="опаковка">
+      <name>Дървени лъжички</name>
+      <category>Прибори</category>
+      <material>Дърво</material>
+      <packSize>100</packSize>
+      <unitPrice>3.90</unitPrice>
+      <openingStock>18</openingStock>
+      <minimumStock>8</minimumStock>
+      <location>
+        <zone>Зона Б</zone>
+        <rack>2</rack>
+        <shelf>3</shelf>
+      </location>
+      <description>Дървени лъжички за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-подложки" supplierRef="доставчик-кутии" unit="опаковка">
+      <name>Подложки за торта 28 см</name>
+      <category>Подложки</category>
+      <material>Картон</material>
+      <packSize>10</packSize>
+      <unitPrice>6.40</unitPrice>
+      <openingStock>20</openingStock>
+      <minimumStock>8</minimumStock>
+      <location>
+        <zone>Зона Б</zone>
+        <rack>3</rack>
+        <shelf>1</shelf>
+      </location>
+      <description>Подложки за торта 28 см за професионална употреба в сладкарски заведения.</description>
+    </product>
+    <product id="артикул-пликове" supplierRef="доставчик-хартия" unit="опаковка">
+      <name>Хартиени пликове</name>
+      <category>Пликове</category>
+      <material>Хартия</material>
+      <packSize>100</packSize>
+      <unitPrice>7.20</unitPrice>
+      <openingStock>25</openingStock>
+      <minimumStock>10</minimumStock>
+      <location>
+        <zone>Зона Б</zone>
+        <rack>3</rack>
+        <shelf>2</shelf>
+      </location>
+      <description>Хартиени пликове за професионална употреба в сладкарски заведения.</description>
+    </product>
+  </products>
+  <movements>
+    <movement id="движение-1-приход" type="приход" date="2026-11-01" productRef="артикул-сламки" partnerRef="доставчик-хартия">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-001</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-1-разход" type="разход" date="2026-11-01" productRef="артикул-сламки" partnerRef="клиент-роза">
+      <quantity>18</quantity>
+      <documentNumber>Изписване-01-001</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-2-приход" type="приход" date="2026-11-01" productRef="артикул-чаши" partnerRef="доставчик-чаши">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-002</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-2-разход" type="разход" date="2026-11-01" productRef="артикул-чаши" partnerRef="клиент-ванилия">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-002</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-3-приход" type="приход" date="2026-11-01" productRef="артикул-капаци" partnerRef="доставчик-чаши">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-003</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-3-разход" type="разход" date="2026-11-01" productRef="артикул-капаци" partnerRef="клиент-коричка">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-003</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-4-приход" type="приход" date="2026-11-01" productRef="артикул-кутии" partnerRef="доставчик-кутии">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-004</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-4-разход" type="разход" date="2026-11-01" productRef="артикул-кутии" partnerRef="клиент-роза">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-004</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-5-приход" type="приход" date="2026-11-01" productRef="артикул-салфетки" partnerRef="доставчик-хартия">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-005</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-5-разход" type="разход" date="2026-11-01" productRef="артикул-салфетки" partnerRef="клиент-ванилия">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-005</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-6-приход" type="приход" date="2026-11-01" productRef="артикул-лъжички" partnerRef="доставчик-хартия">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-006</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-6-разход" type="разход" date="2026-11-01" productRef="артикул-лъжички" partnerRef="клиент-коричка">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-006</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-7-приход" type="приход" date="2026-11-01" productRef="артикул-подложки" partnerRef="доставчик-кутии">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-007</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-7-разход" type="разход" date="2026-11-01" productRef="артикул-подложки" partnerRef="клиент-роза">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-007</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+    <movement id="движение-8-приход" type="приход" date="2026-11-01" productRef="артикул-пликове" partnerRef="доставчик-хартия">
+      <quantity>5</quantity>
+      <documentNumber>Доставка-01-008</documentNumber>
+      <note>Получена доставка</note>
+    </movement>
+    <movement id="движение-8-разход" type="разход" date="2026-11-01" productRef="артикул-пликове" partnerRef="клиент-ванилия">
+      <quantity>3</quantity>
+      <documentNumber>Изписване-01-008</documentNumber>
+      <note>Заявка за консумативи от сладкарски обект</note>
+    </movement>
+  </movements>
+</warehouse>
