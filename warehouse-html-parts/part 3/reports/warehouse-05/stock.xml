@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stockReport warehouse="склад-минимален" date="2026-12-02" currency="EUR">
+  <item code="артикул-сламки">
+    <title>Хартиени сламки</title>
+    <available>11</available>
+    <packageSize>250</packageSize>
+    <value>49.50</value>
+  </item>
+  <item code="артикул-чаши">
+    <title>Чаши за кафе 250 мл</title>
+    <available>14</available>
+    <packageSize>50</packageSize>
+    <value>44.80</value>
+  </item>
+  <item code="артикул-капаци">
+    <title>Капаци за чаши 80 мм</title>
+    <available>9</available>
+    <packageSize>50</packageSize>
+    <value>18.90</value>
+  </item>
+  <item code="артикул-кутии">
+    <title>Кутии за торта 30 см</title>
+    <available>7</available>
+    <packageSize>25</packageSize>
+    <value>126.00</value>
+  </item>
+  <item code="артикул-салфетки">
+    <title>Бели салфетки</title>
+    <available>9</available>
+    <packageSize>500</packageSize>
+    <value>52.20</value>
+  </item>
+  <item code="артикул-лъжички">
+    <title>Дървени лъжички</title>
+    <available>7</available>
+    <packageSize>100</packageSize>
+    <value>27.30</value>
+  </item>
+  <item code="артикул-подложки">
+    <title>Подложки за торта 28 см</title>
+    <available>7</available>
+    <packageSize>10</packageSize>
+    <value>44.80</value>
+  </item>
+  <item code="артикул-пликове">
+    <title>Хартиени пликове</title>
+    <available>9</available>
+    <packageSize>100</packageSize>
+    <value>64.80</value>
+  </item>
+</stockReport>

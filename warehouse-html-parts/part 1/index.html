@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Склад — част 1</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><h1>Склад за сладкарски заведения</h1><p>Част 1 — XML схема</p><p>Марк Весков · ФН 9MI0700339</p></header><section><h2>XML схема</h2><p>Моделът описва склад за чаши, сламки, кутии и други консумативи за сладкарски обекти.</p><p>DTD съдържа 33 различни елемента и 8 имена на атрибути. Групите supplier и customer имат по три вложени елемента и всяка се среща три пъти.</p><p><a href="schema/warehouse.dtd">Отвори DTD</a></p><details><summary>Покажи DTD</summary><pre>&lt;!-- Складов отчет. Количествата са в опаковки; цените са за опаковка. --&gt;
+&lt;!ELEMENT warehouse (name,address,manager,suppliers,customers,products,movements)&gt;
+&lt;!ATTLIST warehouse id ID #REQUIRED date CDATA #REQUIRED currency (EUR) #REQUIRED&gt;
+&lt;!ELEMENT name (#PCDATA)&gt;
+&lt;!ELEMENT address (city,street,postalCode)&gt;
+&lt;!ELEMENT city (#PCDATA)&gt;
+&lt;!ELEMENT street (#PCDATA)&gt;
+&lt;!ELEMENT postalCode (#PCDATA)&gt;
+&lt;!ELEMENT manager (fullName,phone,email)&gt;
+&lt;!ELEMENT fullName (#PCDATA)&gt;
+&lt;!ELEMENT phone (#PCDATA)&gt;
+&lt;!ELEMENT email (#PCDATA)&gt;
+&lt;!ELEMENT suppliers (supplier,supplier,supplier)&gt;
+&lt;!ELEMENT supplier (name,address,contact)&gt;
+&lt;!ATTLIST supplier id ID #REQUIRED&gt;
+&lt;!ELEMENT contact (fullName,phone,email)&gt;
+&lt;!ELEMENT customers (customer,customer,customer)&gt;
+&lt;!ELEMENT customer (name,address,contact)&gt;
+&lt;!ATTLIST customer id ID #REQUIRED type (сладкарница|кафе-сладкарница|пекарна) #REQUIRED&gt;
+&lt;!ELEMENT products (product+)&gt;
+&lt;!ELEMENT product (name,category,material,packSize,unitPrice,openingStock,minimumStock,location,description)&gt;
+&lt;!ATTLIST product id ID #REQUIRED supplierRef IDREF #REQUIRED unit (опаковка) #REQUIRED&gt;
+&lt;!ELEMENT category (#PCDATA)&gt;
+&lt;!ELEMENT material (#PCDATA)&gt;
+&lt;!ELEMENT packSize (#PCDATA)&gt;
+&lt;!ELEMENT unitPrice (#PCDATA)&gt;
+&lt;!ELEMENT openingStock (#PCDATA)&gt;
+&lt;!ELEMENT minimumStock (#PCDATA)&gt;
+&lt;!ELEMENT location (zone,rack,shelf)&gt;
+&lt;!ELEMENT zone (#PCDATA)&gt;
+&lt;!ELEMENT rack (#PCDATA)&gt;
+&lt;!ELEMENT shelf (#PCDATA)&gt;
+&lt;!ELEMENT description (#PCDATA)&gt;
+&lt;!ELEMENT movements (movement*)&gt;
+&lt;!ELEMENT movement (quantity,documentNumber,note)&gt;
+&lt;!ATTLIST movement id ID #REQUIRED type (приход|разход) #REQUIRED date CDATA #REQUIRED productRef IDREF #REQUIRED partnerRef IDREF #REQUIRED&gt;
+&lt;!ELEMENT quantity (#PCDATA)&gt;
+&lt;!ELEMENT documentNumber (#PCDATA)&gt;
+&lt;!ELEMENT note (#PCDATA)&gt;
+</pre></details></section><section><h2>Примерен XML</h2><ul><li><a href="data/warehouse-01.xml">Централен склад София</a></li></ul></section><section><h2>Описание</h2><p><a href="docs/project.html">Описание на частта</a> · <a href="docs/validation.html">Проверка на изискванията и валидацията</a></p></section></main></body></html>
