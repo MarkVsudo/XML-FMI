@@ -1,4 +1,4 @@
-# Склад за сладкарски заведения — React
+# Склад за сладкарски заведения - React
 
 Базова версия на проекта с **React, JavaScript и Vite**, подобно на приложението от упражнението `12.10-18.10`. Стилизацията е обикновен CSS, без допълнителна библиотека за интерфейса.
 
@@ -36,13 +36,13 @@ npm run preview
 
 ## Структура
 
-- `src/App.jsx` — избор и зареждане на XML с `useState` и `useEffect`.
-- `src/xml.js` — прочитане на XML чрез `DOMParser` и изчисляване на наличностите.
-- `src/components/` — отделни компоненти за наличности, движения, DOM пример и справки.
-- `src/createWarehouse.js` — създаване на XML чрез `createDocument`, `createElement`, `createTextNode`, `setAttribute` и `appendChild`.
-- `src/style.css` — лека стилизация и хоризонтално превъртане на таблиците на малък екран.
-- `public/data/`, `public/schema/`, `public/xslt/`, `public/reports/` — копия на XML материалите, които Vite обслужва като статични файлове.
-- `public/docs/` — описанието и презентациите на XML проекта.
+- `src/App.jsx` - избор и зареждане на XML с `useState` и `useEffect`.
+- `src/xml.js` - прочитане на XML чрез `DOMParser` и изчисляване на наличностите.
+- `src/components/` - отделни компоненти за наличности, движения, DOM пример и справки.
+- `src/createWarehouse.js` - създаване на XML чрез `createDocument`, `createElement`, `createTextNode`, `setAttribute` и `appendChild`.
+- `src/style.css` - лека стилизация и хоризонтално превъртане на таблиците на малък екран.
+- `public/data/`, `public/schema/`, `public/xslt/`, `public/reports/` - копия на XML материалите, които Vite обслужва като статични файлове.
+- `public/docs/` - описанието и презентациите на XML проекта.
 
 В петия пример разходът е 12 опаковки на артикул, така че всички наличности да са под минимума и да се вижда обозначението за дозареждане.
 

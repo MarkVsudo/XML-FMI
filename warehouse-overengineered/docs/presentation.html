@@ -1,3 +1,206 @@
-<!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сладък запас — презентация</title><style>
-*{box-sizing:border-box}body{background:#ddd;margin:0;color:#213f34;font-family:Arial,sans-serif}.slide{width:min(100%,1280px);min-height:720px;background:#f7f4ed;padding:60px 72px;position:relative;margin:20px auto;break-after:page}.slide:first-child{background:#213f34;color:#f7f4ed}h1{font-size:44px;margin:0 0 55px}h2{font-size:30px;color:#647846;font-weight:normal;margin:0;min-height:120px}.slide:first-child h2{color:#dce5bf}p{font-size:27px;line-height:1.6;margin:22px 0 70px}small{position:absolute;right:60px;bottom:30px;font-size:16px}nav{padding:14px;text-align:center;background:#213f34;color:#fff}nav a{color:inherit}@media(max-width:700px){.slide{padding:32px 24px;min-height:600px}h1{font-size:32px;margin-bottom:30px}h2{font-size:24px}p{font-size:20px;line-height:1.7}}@media print{@page{size:landscape;margin:0}body{background:#fff}nav{display:none}.slide{width:100%;height:100vh;min-height:0;margin:0;break-inside:avoid;print-color-adjust:exact}}
-</style></head><body><nav><a href="../web/">Демонстрация</a> · Стрелки ← → за навигация · Ctrl+P за печат</nav><section class="slide" id="slide-1" aria-label="Слайд 1"><h1>Сладък запас</h1><h2>Склад за консумативи за сладкарски заведения</h2><p>Курсов проект по XML програмиране<br>СУ „Св. Климент Охридски“, ФМИ<br>Автор: [попълни име]<br>Факултетен номер: [попълни ФН]</p><small>1 / 8</small></section><section class="slide" id="slide-2" aria-label="Слайд 2"><h1>Предметна област</h1><h2>Проследяване на опаковки и консумативи</h2><p>8 артикула, 3 доставчика и 3 сладкарски обекта<br>Чаши, сламки, капаци, кутии, салфетки и прибори<br>Количествата и минималните запаси са в опаковки<br>Цената е за опаковка в EUR</p><small>2 / 8</small></section><section class="slide" id="slide-3" aria-label="Слайд 3"><h1>XML схема</h1><h2>33 елемента и 8 различни имена на атрибути</h2><p>DTD определя реда и броя на елементите<br>ID и IDREF свързват артикули, партньори и движения<br>Доставчик и клиент съдържат име, адрес и контакт<br>Всяка от двете групи се повтаря по 3 пъти</p><small>3 / 8</small></section><section class="slide" id="slide-4" aria-label="Слайд 4"><h1>JavaScript DOM</h1><h2>5 различни документа от един модел</h2><p>Данните са вградени в datasets.js<br>createDocument и createElement изграждат структурата<br>setAttribute и createTextNode попълват съдържанието<br>XMLSerializer създава XML за проверка и изтегляне</p><small>4 / 8</small></section><section class="slide" id="slide-5" aria-label="Слайд 5"><h1>Валидация</h1><h2>Структурата и складовата логика имат отделни проверки</h2><p>DTD проверява елементи, атрибути и препратки<br>Python проверява числа, дати и вида на партньора<br>Приходът сочи доставчик, разходът сочи клиент<br>Отрицателна междинна наличност е невалидна</p><small>5 / 8</small></section><section class="slide" id="slide-6" aria-label="Слайд 6"><h1>XSLT трансформации</h1><h2>8 стилови таблици генерират 40 справки</h2><p>4 HTML: наличности, дозареждане, партньори, движения<br>2 XML: обмен на наличности и поръчки по доставчик<br>2 текстови: наличности и експедиционен списък<br>libxslt изпълнява XSLT 1.0 на сървъра</p><small>6 / 8</small></section><section class="slide" id="slide-7" aria-label="Слайд 7"><h1>Пример за дозареждане</h1><h2>Хартиени сламки в централния склад</h2><p>Начален запас 24 + приход 5 − разход 18 = 11 опаковки<br>Минимален запас: 12 опаковки<br>За поръчка: 12 − 11 = 1 опаковка<br>Текуща каталожна стойност: 11 × 4,50 = 49,50 EUR</p><small>7 / 8</small></section><section class="slide" id="slide-8" aria-label="Слайд 8"><h1>Оценка и развитие</h1><h2>Работещ XML модел с възпроизводими справки</h2><p>Силни страни: ясни връзки и автоматична валидация<br>Ограничения: фиксирани 3 партньора от всеки вид<br>Няма счетоводна оценка или многопотребителска работа<br>Развитие: XSD типове, партиди, срокове и нови справки</p><small>8 / 8</small></section><script>const slides=[...document.querySelectorAll('.slide')];let current=0;document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();current=Math.max(0,Math.min(slides.length-1,current+(e.key==='ArrowRight'?1:-1)));slides[current].scrollIntoView({behavior:'smooth'});}});</script></body></html>
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Сладък запас - презентация</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #ddd;
+        margin: 0;
+        color: #213f34;
+        font-family: Arial, sans-serif;
+      }
+      .slide {
+        width: min(100%, 1280px);
+        min-height: 720px;
+        background: #f7f4ed;
+        padding: 60px 72px;
+        position: relative;
+        margin: 20px auto;
+        break-after: page;
+      }
+      .slide:first-child {
+        background: #213f34;
+        color: #f7f4ed;
+      }
+      h1 {
+        font-size: 44px;
+        margin: 0 0 55px;
+      }
+      h2 {
+        font-size: 30px;
+        color: #647846;
+        font-weight: normal;
+        margin: 0;
+        min-height: 120px;
+      }
+      .slide:first-child h2 {
+        color: #dce5bf;
+      }
+      p {
+        font-size: 27px;
+        line-height: 1.6;
+        margin: 22px 0 70px;
+      }
+      small {
+        position: absolute;
+        right: 60px;
+        bottom: 30px;
+        font-size: 16px;
+      }
+      nav {
+        padding: 14px;
+        text-align: center;
+        background: #213f34;
+        color: #fff;
+      }
+      nav a {
+        color: inherit;
+      }
+      @media (max-width: 700px) {
+        .slide {
+          padding: 32px 24px;
+          min-height: 600px;
+        }
+        h1 {
+          font-size: 32px;
+          margin-bottom: 30px;
+        }
+        h2 {
+          font-size: 24px;
+        }
+        p {
+          font-size: 20px;
+          line-height: 1.7;
+        }
+      }
+      @media print {
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+        body {
+          background: #fff;
+        }
+        nav {
+          display: none;
+        }
+        .slide {
+          width: 100%;
+          height: 100vh;
+          min-height: 0;
+          margin: 0;
+          break-inside: avoid;
+          print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../web/">Демонстрация</a> · Стрелки ← → за навигация · Ctrl+P за
+      печат
+    </nav>
+    <section class="slide" id="slide-1" aria-label="Слайд 1">
+      <h1>Сладък запас</h1>
+      <h2>Склад за консумативи за сладкарски заведения</h2>
+      <p>
+        Курсов проект по XML програмиране<br />СУ „Св. Климент Охридски“, ФМИ<br />Автор:
+        [попълни име]<br />Факултетен номер: [попълни ФН]
+      </p>
+      <small>1 / 8</small>
+    </section>
+    <section class="slide" id="slide-2" aria-label="Слайд 2">
+      <h1>Предметна област</h1>
+      <h2>Проследяване на опаковки и консумативи</h2>
+      <p>
+        8 артикула, 3 доставчика и 3 сладкарски обекта<br />Чаши, сламки,
+        капаци, кутии, салфетки и прибори<br />Количествата и минималните запаси
+        са в опаковки<br />Цената е за опаковка в EUR
+      </p>
+      <small>2 / 8</small>
+    </section>
+    <section class="slide" id="slide-3" aria-label="Слайд 3">
+      <h1>XML схема</h1>
+      <h2>33 елемента и 8 различни имена на атрибути</h2>
+      <p>
+        DTD определя реда и броя на елементите<br />ID и IDREF свързват
+        артикули, партньори и движения<br />Доставчик и клиент съдържат име,
+        адрес и контакт<br />Всяка от двете групи се повтаря по 3 пъти
+      </p>
+      <small>3 / 8</small>
+    </section>
+    <section class="slide" id="slide-4" aria-label="Слайд 4">
+      <h1>JavaScript DOM</h1>
+      <h2>5 различни документа от един модел</h2>
+      <p>
+        Данните са вградени в datasets.js<br />createDocument и createElement
+        изграждат структурата<br />setAttribute и createTextNode попълват
+        съдържанието<br />XMLSerializer създава XML за проверка и изтегляне
+      </p>
+      <small>4 / 8</small>
+    </section>
+    <section class="slide" id="slide-5" aria-label="Слайд 5">
+      <h1>Валидация</h1>
+      <h2>Структурата и складовата логика имат отделни проверки</h2>
+      <p>
+        DTD проверява елементи, атрибути и препратки<br />Python проверява
+        числа, дати и вида на партньора<br />Приходът сочи доставчик, разходът
+        сочи клиент<br />Отрицателна междинна наличност е невалидна
+      </p>
+      <small>5 / 8</small>
+    </section>
+    <section class="slide" id="slide-6" aria-label="Слайд 6">
+      <h1>XSLT трансформации</h1>
+      <h2>8 стилови таблици генерират 40 справки</h2>
+      <p>
+        4 HTML: наличности, дозареждане, партньори, движения<br />2 XML: обмен
+        на наличности и поръчки по доставчик<br />2 текстови: наличности и
+        експедиционен списък<br />libxslt изпълнява XSLT 1.0 на сървъра
+      </p>
+      <small>6 / 8</small>
+    </section>
+    <section class="slide" id="slide-7" aria-label="Слайд 7">
+      <h1>Пример за дозареждане</h1>
+      <h2>Хартиени сламки в централния склад</h2>
+      <p>
+        Начален запас 24 + приход 5 − разход 18 = 11 опаковки<br />Минимален
+        запас: 12 опаковки<br />За поръчка: 12 − 11 = 1 опаковка<br />Текуща
+        каталожна стойност: 11 × 4,50 = 49,50 EUR
+      </p>
+      <small>7 / 8</small>
+    </section>
+    <section class="slide" id="slide-8" aria-label="Слайд 8">
+      <h1>Оценка и развитие</h1>
+      <h2>Работещ XML модел с възпроизводими справки</h2>
+      <p>
+        Силни страни: ясни връзки и автоматична валидация<br />Ограничения:
+        фиксирани 3 партньора от всеки вид<br />Няма счетоводна оценка или
+        многопотребителска работа<br />Развитие: XSD типове, партиди, срокове и
+        нови справки
+      </p>
+      <small>8 / 8</small>
+    </section>
+    <script>
+      const slides = [...document.querySelectorAll(".slide")];
+      let current = 0;
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          current = Math.max(
+            0,
+            Math.min(
+              slides.length - 1,
+              current + (e.key === "ArrowRight" ? 1 : -1),
+            ),
+          );
+          slides[current].scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    </script>
+  </body>
+</html>

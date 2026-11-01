@@ -24,5 +24,5 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body)
 if __name__ == '__main__':
     build()
-    print('Отворете http://127.0.0.1:8000/web/ — Ctrl+C за спиране', flush=True)
+    print('Отворете http://127.0.0.1:8000/web/ - Ctrl+C за спиране', flush=True)
     ThreadingHTTPServer(('127.0.0.1',8000), partial(Handler,directory=str(ROOT))).serve_forever()

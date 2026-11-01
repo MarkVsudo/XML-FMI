@@ -56,7 +56,7 @@ export default function App() {
     <main>
       <header>
         <h1>Склад за сладкарски заведения</h1>
-        <p>Част 3 — XSLT трансформации</p>
+        <p>Част 3 - XSLT трансформации</p>
       </header>
       <section>
         <label htmlFor="warehouse">Складов документ: </label>
