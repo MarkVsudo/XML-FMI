@@ -1,7 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bg">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Склад — част 1</title><link rel="stylesheet" href="style.css"></head>
-<body><main><header><h1>Склад за сладкарски заведения</h1><p>Част 1 — XML схема</p><p>Марк Весков · ФН 9MI0700339</p></header><section><h2>XML схема</h2><p>Моделът описва склад за чаши, сламки, кутии и други консумативи за сладкарски обекти.</p><p>DTD съдържа 33 различни елемента и 8 имена на атрибути. Групите supplier и customer имат по три вложени елемента и всяка се среща три пъти.</p><p><a href="schema/warehouse.dtd">Отвори DTD</a></p><details><summary>Покажи DTD</summary><pre>&lt;!-- Складов отчет. Количествата са в опаковки; цените са за опаковка. --&gt;
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Склад - част 1</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Склад за сладкарски заведения</h1>
+        <p>Част 1 - XML схема</p>
+        <p>Марк Весков · ФН 9MI0700339</p>
+      </header>
+      <section>
+        <h2>XML схема</h2>
+        <p>
+          Моделът описва склад за чаши, сламки, кутии и други консумативи за
+          сладкарски обекти.
+        </p>
+        <p>
+          DTD съдържа 33 различни елемента и 8 имена на атрибути. Групите
+          supplier и customer имат по три вложени елемента и всяка се среща три
+          пъти.
+        </p>
+        <p><a href="schema/warehouse.dtd">Отвори DTD</a></p>
+        <details>
+          <summary>Покажи DTD</summary>
+          <pre>
+&lt;!-- Складов отчет. Количествата са в опаковки; цените са за опаковка. --&gt;
 &lt;!ELEMENT warehouse (name,address,manager,suppliers,customers,products,movements)&gt;
 &lt;!ATTLIST warehouse id ID #REQUIRED date CDATA #REQUIRED currency (EUR) #REQUIRED&gt;
 &lt;!ELEMENT name (#PCDATA)&gt;
@@ -40,4 +67,25 @@
 &lt;!ELEMENT quantity (#PCDATA)&gt;
 &lt;!ELEMENT documentNumber (#PCDATA)&gt;
 &lt;!ELEMENT note (#PCDATA)&gt;
-</pre></details></section><section><h2>Примерен XML</h2><ul><li><a href="data/warehouse-01.xml">Централен склад София</a></li></ul></section><section><h2>Описание</h2><p><a href="docs/project.html">Описание на частта</a> · <a href="docs/validation.html">Проверка на изискванията и валидацията</a></p></section></main></body></html>
+</pre
+          >
+        </details>
+      </section>
+      <section>
+        <h2>Примерен XML</h2>
+        <ul>
+          <li><a href="data/warehouse-01.xml">Централен склад София</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Описание</h2>
+        <p>
+          <a href="docs/project.html">Описание на частта</a> ·
+          <a href="docs/validation.html"
+            >Проверка на изискванията и валидацията</a
+          >
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
