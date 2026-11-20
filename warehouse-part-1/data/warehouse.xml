@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE warehouse SYSTEM "../schema/warehouse.dtd">
+<warehouse reportDate="2026-11-20" currency="EUR">
+  <name>Склад за сладкарски консумативи „Канела“</name>
+  <address>
+    <city>София</city>
+    <street>ул. Каменна 12</street>
+  </address>
+  <suppliers>
+    <supplier id="supplier-paper">
+      <name>Хартиени изделия „Лист“</name>
+      <address>
+        <city>София</city>
+        <street>ул. Липа 8</street>
+      </address>
+      <phone>+359 2 555 0101</phone>
+    </supplier>
+    <supplier id="supplier-box">
+      <name>Опаковки „Картон“</name>
+      <address>
+        <city>Пловдив</city>
+        <street>ул. Орех 4</street>
+      </address>
+      <phone>+359 32 555 0102</phone>
+    </supplier>
+  </suppliers>
+  <customers>
+    <customer id="customer-vanilla">
+      <name>Сладкарница „Ванилена градина“</name>
+      <address>
+        <city>София</city>
+        <street>ул. Явор 15</street>
+      </address>
+      <phone>+359 2 555 0201</phone>
+      <deliveryHours>Делнични дни от 08:00 до 11:00 ч.</deliveryHours>
+    </customer>
+    <customer id="customer-walnut">
+      <name>Пекарна „Орехова кора“</name>
+      <address>
+        <city>София</city>
+        <street>ул. Кестен 21</street>
+      </address>
+      <phone>+359 2 555 0202</phone>
+      <deliveryHours>От вторник до събота от 07:00 до 10:00 ч.</deliveryHours>
+    </customer>
+    <customer id="customer-cocoa">
+      <name>Кафе-сладкарница „Какаова къща“</name>
+      <address>
+        <city>София</city>
+        <street>ул. Бор 9</street>
+      </address>
+      <phone>+359 2 555 0203</phone>
+      <deliveryHours>Делнични дни от 10:00 до 13:00 ч.</deliveryHours>
+    </customer>
+  </customers>
+  <products>
+    <product id="product-cups" supplierRef="supplier-paper">
+      <name>Картонени чаши за кафе 250 мл</name>
+      <material>Картон</material>
+      <packSize>50</packSize>
+      <unitPrice>3.40</unitPrice>
+      <openingStock>18</openingStock>
+      <minimumStock>10</minimumStock>
+      <location>
+        <zone>А</zone>
+        <shelf>2</shelf>
+      </location>
+    </product>
+    <product id="product-boxes" supplierRef="supplier-box">
+      <name>Кутии за торта 30 см</name>
+      <material>Вълнообразен картон</material>
+      <packSize>20</packSize>
+      <unitPrice>14.80</unitPrice>
+      <openingStock>24</openingStock>
+      <minimumStock>8</minimumStock>
+      <location>
+        <zone>Б</zone>
+        <shelf>1</shelf>
+      </location>
+    </product>
+  </products>
+  <movements>
+    <movement id="movement-01" kind="приход" productRef="product-cups" partnerRef="supplier-paper">
+      <date>2026-11-17</date>
+      <quantity>6</quantity>
+      <documentNumber>ПР-001</documentNumber>
+    </movement>
+    <movement id="movement-02" kind="разход" productRef="product-cups" partnerRef="customer-vanilla">
+      <date>2026-11-18</date>
+      <quantity>15</quantity>
+      <documentNumber>РЗ-001</documentNumber>
+    </movement>
+    <movement id="movement-03" kind="разход" productRef="product-boxes" partnerRef="customer-walnut">
+      <date>2026-11-19</date>
+      <quantity>4</quantity>
+      <documentNumber>РЗ-002</documentNumber>
+    </movement>
+  </movements>
+</warehouse>

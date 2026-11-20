@@ -1,0 +1,41 @@
+<!ELEMENT warehouse (name, address, suppliers, customers, products, movements)>
+<!ATTLIST warehouse reportDate CDATA #REQUIRED
+                    currency (EUR) #FIXED "EUR">
+
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT address (city, street)>
+<!ELEMENT city (#PCDATA)>
+<!ELEMENT street (#PCDATA)>
+<!ELEMENT phone (#PCDATA)>
+
+<!ELEMENT suppliers (supplier, supplier, supplier?)>
+<!ELEMENT supplier (name, address, phone)>
+<!ATTLIST supplier id ID #REQUIRED>
+
+<!ELEMENT customers (customer, customer, customer?)>
+<!ELEMENT customer (name, address, phone, deliveryHours)>
+<!ATTLIST customer id ID #REQUIRED>
+<!ELEMENT deliveryHours (#PCDATA)>
+
+<!ELEMENT products (product+)>
+<!ELEMENT product (name, material, packSize, unitPrice, openingStock, minimumStock, location)>
+<!ATTLIST product id ID #REQUIRED
+                  supplierRef IDREF #REQUIRED>
+<!ELEMENT material (#PCDATA)>
+<!ELEMENT packSize (#PCDATA)>
+<!ELEMENT unitPrice (#PCDATA)>
+<!ELEMENT openingStock (#PCDATA)>
+<!ELEMENT minimumStock (#PCDATA)>
+<!ELEMENT location (zone, shelf)>
+<!ELEMENT zone (#PCDATA)>
+<!ELEMENT shelf (#PCDATA)>
+
+<!ELEMENT movements (movement+)>
+<!ELEMENT movement (date, quantity, documentNumber)>
+<!ATTLIST movement id ID #REQUIRED
+                   kind (приход|разход) #REQUIRED
+                   productRef IDREF #REQUIRED
+                   partnerRef IDREF #REQUIRED>
+<!ELEMENT date (#PCDATA)>
+<!ELEMENT quantity (#PCDATA)>
+<!ELEMENT documentNumber (#PCDATA)>
