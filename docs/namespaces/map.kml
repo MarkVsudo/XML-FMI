@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml>
+    <Placemark>
+        <name>Факултет по математика и информатика</name>
+        <author>
+            <name>Пламен Тотев</name>
+            <email>ptotev@uni-sofia.bg</email>
+        </author>
+        <link href="https://www.fmi.uni-sofia.bg" />
+        <address>бул. "Джеймс Баучер" 5, 1164 София</address>
+        <AddressDetails AddressType="Бизнес">
+            <Country>
+                <AddressLine>България</AddressLine>
+                <Locality>
+                    <AddressLine>София</AddressLine>
+                    <Thoroughfare>
+                        <AddressLine>бул. "Джеймс Баучер" 5</AddressLine>
+                    </Thoroughfare>
+                    <PostalCode>
+                        <AddressLine>1164</AddressLine>
+                    </PostalCode>
+                </Locality>
+            </Country>
+        </AddressDetails>
+        <Point>
+            <coordinates>23.330324, 42.674355</coordinates>
+        </Point>
+    </Placemark>
+</kml>
