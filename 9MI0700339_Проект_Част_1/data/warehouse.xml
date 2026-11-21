@@ -13,7 +13,7 @@
       <address>
         <city>София</city>
         <street>ул. Липа 8</street>
-        <postalCode>1000</postalCode>
+        <postalCode>1113</postalCode>
       </address>
       <phone>+359 2 555 0101</phone>
     </supplier>
@@ -30,32 +30,32 @@
   <customers>
     <customer id="customer-vanilla">
       <name>Сладкарница „Ванилена градина“</name>
-      <phone>+359 2 555 0201</phone>
       <deliveryAddress>
         <city>София</city>
         <street>ул. Явор 15</street>
-        <postalCode>1000</postalCode>
+        <postalCode>1164</postalCode>
       </deliveryAddress>
+      <phone>+359 2 555 0201</phone>
       <deliveryHours>Делнични дни от 08:00 до 11:00 ч.</deliveryHours>
     </customer>
     <customer id="customer-walnut">
       <name>Пекарна „Орехова кора“</name>
-      <phone>+359 2 555 0202</phone>
       <deliveryAddress>
         <city>София</city>
         <street>ул. Кестен 21</street>
-        <postalCode>1000</postalCode>
+        <postalCode>1407</postalCode>
       </deliveryAddress>
+      <phone>+359 2 555 0202</phone>
       <deliveryHours>От вторник до събота от 07:00 до 10:00 ч.</deliveryHours>
     </customer>
     <customer id="customer-cocoa">
       <name>Кафе-сладкарница „Какаова къща“</name>
-      <phone>+359 2 555 0203</phone>
       <deliveryAddress>
         <city>София</city>
         <street>ул. Бор 9</street>
-        <postalCode>1000</postalCode>
+        <postalCode>1618</postalCode>
       </deliveryAddress>
+      <phone>+359 2 555 0203</phone>
       <deliveryHours>Делнични дни от 10:00 до 13:00 ч.</deliveryHours>
     </customer>
   </customers>
