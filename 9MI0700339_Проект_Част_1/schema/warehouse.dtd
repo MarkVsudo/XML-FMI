@@ -14,7 +14,7 @@
 <!ATTLIST supplier id ID #REQUIRED>
 
 <!ELEMENT customers (customer+)>
-<!ELEMENT customer (name, phone, deliveryAddress, deliveryHours)>
+<!ELEMENT customer (name, deliveryAddress, phone, deliveryHours)>
 <!ATTLIST customer id ID #REQUIRED>
 <!ELEMENT deliveryAddress (city, street, postalCode)>
 <!ELEMENT deliveryHours (#PCDATA)>

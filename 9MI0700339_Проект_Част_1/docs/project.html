@@ -130,7 +130,7 @@
 &lt;!ATTLIST supplier id ID #REQUIRED&gt;
 
 &lt;!ELEMENT customers (customer+)&gt;
-&lt;!ELEMENT customer (name, phone, deliveryAddress, deliveryHours)&gt;
+&lt;!ELEMENT customer (name, deliveryAddress, phone, deliveryHours)&gt;
 &lt;!ATTLIST customer id ID #REQUIRED&gt;
 &lt;!ELEMENT deliveryAddress (city, street, postalCode)&gt;
 &lt;!ELEMENT deliveryHours (#PCDATA)&gt;
