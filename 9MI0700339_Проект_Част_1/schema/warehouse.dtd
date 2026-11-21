@@ -3,18 +3,20 @@
                     currency (EUR) #FIXED "EUR">
 
 <!ELEMENT name (#PCDATA)>
-<!ELEMENT address (city, street)>
+<!ELEMENT address (city, street, postalCode)>
 <!ELEMENT city (#PCDATA)>
 <!ELEMENT street (#PCDATA)>
+<!ELEMENT postalCode (#PCDATA)>
 <!ELEMENT phone (#PCDATA)>
 
-<!ELEMENT suppliers (supplier, supplier, supplier?)>
+<!ELEMENT suppliers (supplier+)>
 <!ELEMENT supplier (name, address, phone)>
 <!ATTLIST supplier id ID #REQUIRED>
 
-<!ELEMENT customers (customer, customer, customer?)>
-<!ELEMENT customer (name, address, phone, deliveryHours)>
+<!ELEMENT customers (customer+)>
+<!ELEMENT customer (name, phone, deliveryAddress, deliveryHours)>
 <!ATTLIST customer id ID #REQUIRED>
+<!ELEMENT deliveryAddress (city, street, postalCode)>
 <!ELEMENT deliveryHours (#PCDATA)>
 
 <!ELEMENT products (product+)>
@@ -26,8 +28,9 @@
 <!ELEMENT unitPrice (#PCDATA)>
 <!ELEMENT openingStock (#PCDATA)>
 <!ELEMENT minimumStock (#PCDATA)>
-<!ELEMENT location (zone, shelf)>
+<!ELEMENT location (zone, rack, shelf)>
 <!ELEMENT zone (#PCDATA)>
+<!ELEMENT rack (#PCDATA)>
 <!ELEMENT shelf (#PCDATA)>
 
 <!ELEMENT movements (movement+)>
