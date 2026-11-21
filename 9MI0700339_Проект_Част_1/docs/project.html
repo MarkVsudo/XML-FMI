@@ -21,6 +21,12 @@
       a {
         color: #174f83;
       }
+      pre {
+        padding: 0.75rem;
+        background: #f3f3f3;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
       @media print {
         header {
           break-after: page;
@@ -71,23 +77,28 @@
         <h2>2. Дефиниране на схемата</h2>
         <p>
           <a href="../schema/warehouse.dtd">Схемата warehouse.dtd</a> декларира
-          26 различни елемента и 7 различни имена на атрибути. Коренът
+          29 различни елемента и 7 различни имена на атрибути. Коренът
           <code>warehouse</code> съдържа в този ред <code>name</code>,
           <code>address</code>, <code>suppliers</code>, <code>customers</code>,
           <code>products</code> и <code>movements</code>.
         </p>
         <ul>
           <li>
-            <code>supplier</code> съдържа име, адрес и телефон. В примера има
-            двама доставчици.
+            <code>address</code> има град, улица и пощенски код. В отчета
+            се среща три пъти — за склада и за двамата доставчици.
           </li>
           <li>
-            <code>customer</code> съдържа име, адрес, телефон и часове за
-            приемане на доставки. В примера има трима клиенти.
+            <code>location</code> има зона, стелаж и рафт. В отчета се
+            среща два пъти — по веднъж за всеки артикул.
           </li>
         </ul>
         <p>
-          DTD допуска по два или три записа във всяка от тези групи. Атрибутите
+          Доставчиците имат адрес за контакт, а клиентите имат адрес и часове
+          за приемане на доставки. Схемата допуска допълнителни доставчици,
+          клиенти и артикули.
+        </p>
+        <p>
+          Атрибутите
           <code>reportDate</code> и <code>currency</code> задават датата на
           отчета и валутата EUR. <code>id</code> е уникален идентификатор, а
           <code>kind</code> задава „приход“ или „разход“. Препратката
@@ -102,6 +113,51 @@
           числовите стойности и видът на записа, към който сочи препратката,
           остават правила на модела извън DTD.
         </p>
+        <h3>DTD декларации</h3>
+        <pre><code>&lt;!ELEMENT warehouse (name, address, suppliers, customers, products, movements)&gt;
+&lt;!ATTLIST warehouse reportDate CDATA #REQUIRED
+                    currency (EUR) #FIXED "EUR"&gt;
+
+&lt;!ELEMENT name (#PCDATA)&gt;
+&lt;!ELEMENT address (city, street, postalCode)&gt;
+&lt;!ELEMENT city (#PCDATA)&gt;
+&lt;!ELEMENT street (#PCDATA)&gt;
+&lt;!ELEMENT postalCode (#PCDATA)&gt;
+&lt;!ELEMENT phone (#PCDATA)&gt;
+
+&lt;!ELEMENT suppliers (supplier+)&gt;
+&lt;!ELEMENT supplier (name, address, phone)&gt;
+&lt;!ATTLIST supplier id ID #REQUIRED&gt;
+
+&lt;!ELEMENT customers (customer+)&gt;
+&lt;!ELEMENT customer (name, phone, deliveryAddress, deliveryHours)&gt;
+&lt;!ATTLIST customer id ID #REQUIRED&gt;
+&lt;!ELEMENT deliveryAddress (city, street, postalCode)&gt;
+&lt;!ELEMENT deliveryHours (#PCDATA)&gt;
+
+&lt;!ELEMENT products (product+)&gt;
+&lt;!ELEMENT product (name, material, packSize, unitPrice, openingStock, minimumStock, location)&gt;
+&lt;!ATTLIST product id ID #REQUIRED
+                  supplierRef IDREF #REQUIRED&gt;
+&lt;!ELEMENT material (#PCDATA)&gt;
+&lt;!ELEMENT packSize (#PCDATA)&gt;
+&lt;!ELEMENT unitPrice (#PCDATA)&gt;
+&lt;!ELEMENT openingStock (#PCDATA)&gt;
+&lt;!ELEMENT minimumStock (#PCDATA)&gt;
+&lt;!ELEMENT location (zone, rack, shelf)&gt;
+&lt;!ELEMENT zone (#PCDATA)&gt;
+&lt;!ELEMENT rack (#PCDATA)&gt;
+&lt;!ELEMENT shelf (#PCDATA)&gt;
+
+&lt;!ELEMENT movements (movement+)&gt;
+&lt;!ELEMENT movement (date, quantity, documentNumber)&gt;
+&lt;!ATTLIST movement id ID #REQUIRED
+                   kind (приход|разход) #REQUIRED
+                   productRef IDREF #REQUIRED
+                   partnerRef IDREF #REQUIRED&gt;
+&lt;!ELEMENT date (#PCDATA)&gt;
+&lt;!ELEMENT quantity (#PCDATA)&gt;
+&lt;!ELEMENT documentNumber (#PCDATA)&gt;</code></pre>
       </section>
 
       <section id="example">
@@ -121,7 +177,8 @@
         </p>
         <p>
           XML файлът посочва DTD чрез относителен път в декларацията
-          <code>DOCTYPE</code>. За валидация отвори XML файла в редактор с
+          <code>DOCTYPE</code>. При предаване в ZIP архив запази папките
+          <code>data/</code>, <code>schema/</code> и <code>docs/</code>. За валидация отвори XML файла в редактор с
           поддръжка на DTD или изпълни от папката на проекта
           <code>xmllint --nonet --noout --valid data/warehouse.xml</code>.
         </p>
